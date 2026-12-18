@@ -73,6 +73,9 @@ class InfoModal extends Modal {
     if (info.cost) side.createDiv({ text: info.cost + ' зол.' }).style.cssText = 'font-weight:600;margin-bottom:4px';
     for (const [name, bps] of info.syn || []) {
       const d = side.createDiv();
+      d.style.cssText = 'display:flex;align-items:center;gap:6px;margin:2px 0';
+      const s = icon('syn-' + safe(name));
+      if (s) d.createEl('img', { attr: { src: s, width: 22, height: 22 } });
       d.createSpan({ text: name }).style.fontWeight = '600';
       if (bps && bps.length) d.createSpan({ text: '  ' + bps.join(' / ') }).style.cssText = 'color:var(--text-muted)';
     }
@@ -100,7 +103,7 @@ class InfoModal extends Modal {
       for (const it of items[k]) {
         const cell = row.createDiv();
         cell.style.cssText = 'display:flex;align-items:center;gap:6px';
-        const s = icon(it);
+        const s = icon('item-' + safe(it));
         if (s) cell.createEl('img', { attr: { src: s, width: 32, height: 32 } });
         cell.createSpan({ text: it });
       }
@@ -132,8 +135,8 @@ module.exports = class McggPicPopup extends Plugin {
         if (file) {
           const key = path.slice(5, -4);
           const note = this.app.vault.getAbstractFileByPath(sourcePath || '') || ws.getActiveFile();
-          const vaultIcon = (it) => {
-            const f = this.app.metadataCache.getFirstLinkpathDest('mcgg-item-' + safe(it) + '.png', sourcePath || '');
+          const vaultIcon = (k) => {   // k = 'item-<Name>' | 'syn-<Name>'
+            const f = this.app.metadataCache.getFirstLinkpathDest('mcgg-' + k + '.png', sourcePath || '');
             return f ? this.app.vault.getResourcePath(f) : null;
           };
           this.show(note, key, title(key), this.app.vault.getResourcePath(file), buildOf(this.lastEl), vaultIcon);
@@ -200,6 +203,6 @@ module.exports = class McggPicPopup extends Plugin {
       if (m) { src = m[2]; key = m[1] + '-' + safe(label); }
     }
     if (!src && !key) return;
-    this.show(file, key, label || title(key || ''), src, build, (it) => pic('item-' + safe(it)));
+    this.show(file, key, label || title(key || ''), src, build, pic);
   }
 };
