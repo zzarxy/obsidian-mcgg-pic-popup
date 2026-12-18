@@ -1,7 +1,7 @@
 {
   "id": "mcgg-pic-popup",
   "name": "MCGG: picture popup",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minAppVersion": "1.4.0",
   "description": "Hero and commander names in MCGG notes open a popup over the note: portrait, synergies, skill and the items for that build.",
   "author": "mcgg-data",

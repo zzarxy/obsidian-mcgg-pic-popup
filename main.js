@@ -144,6 +144,16 @@ module.exports = class McggPicPopup extends Plugin {
     };
     this.register(() => { ws.openLinkText = orig; });
 
+    // Live preview moves the cursor into the line on mousedown, which turns the span back into raw HTML before the
+    // click lands: swallow the press on a name so the editor never sees it (the click still fires).
+    const swallow = (evt) => {
+      if (evt.target && evt.target.closest && evt.target.closest('.mcgg-pic')) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+    };
+    this.registerDomEvent(document, 'pointerdown', swallow, { capture: true });
+    this.registerDomEvent(document, 'mousedown', swallow, { capture: true });
     this.registerDomEvent(document, 'click', (evt) => {
       const el = evt.target && evt.target.closest ? evt.target.closest('.mcgg-pic') : null;
       if (!el) return;
@@ -159,7 +169,7 @@ module.exports = class McggPicPopup extends Plugin {
     const dc = this.dataCache;
     if (dc.path !== file.path || dc.mtime !== file.stat.mtime) {
       let data = {};
-      const m = text.match(/<!-- mcgg-data\n([\s\S]*?)\n-->/);
+      const m = text.match(/<!-- mcgg-data\s*(\{[\s\S]*?\})\s*-->/);   // tolerant of \r\n from the clipboard
       if (m) {
         try { data = JSON.parse(m[1]); } catch (e) { console.warn('mcgg-pic-popup: bad mcgg-data', e); }
       }
