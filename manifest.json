@@ -1,0 +1,9 @@
+{
+  "id": "mcgg-pic-popup",
+  "name": "MCGG: picture popup",
+  "version": "1.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Links to mcgg-*.png pictures (and mcgg-pic spans in phone copies) open in a popup over the note.",
+  "author": "mcgg-data",
+  "isDesktopOnly": false
+}
